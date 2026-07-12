@@ -1,9 +1,9 @@
 {
-  "sources": [
+"sources": [
     {
-      "type": "minecraft:paletted_permutations",
-      "palette_key": "tooltrims:trims/color_palettes/key",
-      "permutations": {
+    "type": "minecraft:paletted_permutations",
+    "palette_key": "tooltrims:trims/color_palettes/key",
+    "permutations": {
         "amethyst": "tooltrims:trims/color_palettes/amethyst",
         "copper": "tooltrims:trims/color_palettes/copper",
         "diamond": "tooltrims:trims/color_palettes/diamond",
@@ -15,8 +15,8 @@
         "quartz": "tooltrims:trims/color_palettes/quartz",
         "redstone": "tooltrims:trims/color_palettes/redstone",
         "resin": "tooltrims:trims/color_palettes/resin"
-      },
-      "textures": [
+    },
+    "textures": [
         "tooltrims:trims/items/bow_charge",
         "tooltrims:trims/items/bow_frost",
         "tooltrims:trims/items/bow_linear",
@@ -265,11 +265,7 @@
         "tooltrims:trims/items/wooden_sword_frost",
         "tooltrims:trims/items/wooden_sword_linear",
         "tooltrims:trims/items/wooden_sword_tracks"
-      ]
-    },
-    {
-      "type": "single",
-      "resource": "gui/container/generic_54"
+    ]
     }
-  ]
+]
 }
