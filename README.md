@@ -31,7 +31,7 @@ Edita `/mnt/hdd/minecraft/mine2026/server.properties` y deja estos valores:
 
 ```properties
 resource-pack=https://github.com/tuusuario/mine2026-resourcepacks/releases/download/v1/mine2026-combined-resources.zip
-resource-pack-sha1=42cf0694251cdebbdcbaf3c601aae7da2563f78d
+resource-pack-sha1=9d1057cdfc324434a0fd450c442dcb635838bafa
 resource-pack-id=
 resource-pack-prompt=Se requiere el resourcepack del servidor para ver mochilas y trims correctamente.
 require-resource-pack=true
@@ -54,13 +54,14 @@ O si el servidor ya está corriendo, reinicialo.
 ## Qué se hizo
 
 1. Se extrajeron los assets de ambos resourcepacks.
-2. Se aplicaron los overlays de Tool Trims para 1.21.1 (`assets-1-21-11`, `assets-26-1`).
+2. Se aplicaron los overlays de Tool Trims para 1.21.1 (`assets-1-21-11`, `assets-26-1`) y se integraron directamente en `assets/` para que el pack combinado no dependa de overlays.
 3. Se agregaron los assets de Backpacks.
 4. Se fusionaron los archivos compartidos:
    - `assets/minecraft/atlases/blocks.json` (se unieron los arrays `sources`).
+   - `assets/minecraft/atlases/items.json` (se unieron los arrays `sources`).
    - `assets/minecraft/items/structure_block.json` (se unieron las entradas de `custom_model_data`).
 5. Se generó un `pack.mcmeta` con `pack_format: 84` para Minecraft 1.21.1.
-6. Se eliminó la basura `__MACOSX`.
+6. Se eliminó la basura `__MACOSX` y las carpetas de overlays vacías.
 
 ## Regenerar el zip
 
