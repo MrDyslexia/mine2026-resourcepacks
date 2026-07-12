@@ -31,7 +31,7 @@ Edita `/mnt/hdd/minecraft/mine2026/server.properties` y deja estos valores:
 
 ```properties
 resource-pack=https://github.com/tuusuario/mine2026-resourcepacks/releases/download/v1/mine2026-combined-resources.zip
-resource-pack-sha1=ed00d0a8221ef1de347228fe45d31e2ca6844c20
+resource-pack-sha1=42cf0694251cdebbdcbaf3c601aae7da2563f78d
 resource-pack-id=
 resource-pack-prompt=Se requiere el resourcepack del servidor para ver mochilas y trims correctamente.
 require-resource-pack=true
