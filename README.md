@@ -1,0 +1,71 @@
+# mine2026 Combined Resourcepack
+
+Este repositorio contiene los resourcepacks necesarios para los datapacks del servidor `mine2026`, combinados en un solo archivo para poder usar `resource-pack` global en `server.properties`.
+
+## Contenido
+
+- `original-resourcepacks/`: zips originales.
+  - `1.2.5-backpacks.zip` (Backpacks by Eclipse Studios)
+  - `tool-trims.zip` (Tool Trims by JoeFly)
+- `merged-resourcepack/`: árbol de assets combinado y listo para empaquetar.
+- `mine2026-combined-resources.zip`: resourcepack combinado para subir a GitHub Releases.
+- `mine2026-combined-resources.zip.sha1`: SHA1 del zip combinado.
+
+## Cómo usar
+
+### Subir el zip a GitHub Releases
+
+1. Crea un repositorio público en GitHub (por ejemplo `tuusuario/mine2026-resourcepacks`).
+2. Sube el contenido de este directorio al repo (commit + push).
+3. Ve a la pestaña **Releases** y crea un release.
+4. En el release, adjunta `mine2026-combined-resources.zip` como asset.
+5. Copia la URL directa del asset, por ejemplo:
+
+```
+https://github.com/tuusuario/mine2026-resourcepacks/releases/download/v1/mine2026-combined-resources.zip
+```
+
+### Configurar server.properties
+
+Edita `/mnt/hdd/minecraft/mine2026/server.properties` y deja estos valores:
+
+```properties
+resource-pack=https://github.com/tuusuario/mine2026-resourcepacks/releases/download/v1/mine2026-combined-resources.zip
+resource-pack-sha1=ed00d0a8221ef1de347228fe45d31e2ca6844c20
+resource-pack-id=
+resource-pack-prompt=Se requiere el resourcepack del servidor para ver mochilas y trims correctamente.
+require-resource-pack=true
+```
+
+> **Nota:** el SHA1 puede cambiar si regenerás el zip. Si lo hacés, recalculalo con:
+> ```bash
+> sha1sum mine2026-combined-resources.zip
+> ```
+
+### Reiniciar el servidor
+
+```bash
+cd /mnt/hdd/minecraft/mine2026
+./run.sh
+```
+
+O si el servidor ya está corriendo, reinicialo.
+
+## Qué se hizo
+
+1. Se extrajeron los assets de ambos resourcepacks.
+2. Se aplicaron los overlays de Tool Trims para 1.21.1 (`assets-1-21-11`, `assets-26-1`).
+3. Se agregaron los assets de Backpacks.
+4. Se fusionaron los archivos compartidos:
+   - `assets/minecraft/atlases/blocks.json` (se unieron los arrays `sources`).
+   - `assets/minecraft/items/structure_block.json` (se unieron las entradas de `custom_model_data`).
+5. Se generó un `pack.mcmeta` con `pack_format: 84` para Minecraft 1.21.1.
+6. Se eliminó la basura `__MACOSX`.
+
+## Regenerar el zip
+
+Si actualizás alguno de los resourcepacks originales, reemplazalos en `original-resourcepacks/` y volvé a ejecutar el script de merge. El script no está incluido en el repo; si lo necesitás, pedilo.
+
+## Licencias
+
+Los resourcepacks originales mantienen sus respectivas licencias. Este repo solo los agrupa para uso del servidor.

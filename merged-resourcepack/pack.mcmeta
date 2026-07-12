@@ -1,0 +1,19 @@
+{
+  "pack": {
+    "pack_format": 84,
+    "supported_formats": [
+      84,
+      84
+    ],
+    "description": [
+      {
+        "text": "Combined resourcepack for mine2026",
+        "color": "gold"
+      },
+      {
+        "text": " - Backpacks + Tool Trims",
+        "color": "gray"
+      }
+    ]
+  }
+}
